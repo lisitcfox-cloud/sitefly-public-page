@@ -1,0 +1,20 @@
+SITEFLY — optimization stage 2
+
+Based on the backup supplied on 2026-12-01.
+
+Changes:
+- Converted large PNG assets (>200 KB) to WebP while preserving transparency; the logo uses lossless WebP.
+- Updated bundled asset references.
+- Added a high-priority preload for the hero image so it is discoverable from the HTML before the JavaScript bundle runs.
+- Changed Google Fonts loading to non-render-blocking with a no-JavaScript fallback. Manrope remains the intended font.
+
+Deployment:
+- Keep the existing GitHub Pages path: /sitefly-public-page/
+- Back up the currently published files before replacing them.
+- Upload the CONTENTS of this archive, preserving index.html, assets/, and standards/.
+- After deployment, clear/refresh the PageSpeed test and run Mobile again.
+
+Limitations:
+- This is a static production build, not the original source project.
+- GitHub Pages does not expose configurable Cache-Control headers through repository files; long-lived immutable caching needs hosting/CDN support.
+- Actual LCP and visual rendering must be verified after deployment. No score is guaranteed.
